@@ -130,10 +130,21 @@ function harness({ presetId = 'team', teamsPresent = true, enabled = false } = {
   assert.match(h.sections[0].text, /Team Lead/)
   assert.match(h.sections[0].text, /run_code/)
   assert.match(h.sections[0].text, /erasable syntax only/)
+  // The goal step: a real objective set before any change, carrying the Lead-seat reminder.
+  assert.match(h.sections[0].text, /Set the goal before you change anything/)
+  assert.match(h.sections[0].text, /`create_goal`/)
+  assert.match(h.sections[0].text, /`update_goal`/)
+  assert.match(h.sections[0].text, /acceptance criteria/)
+  assert.match(h.sections[0].text, /Team Lead's seat/)
+  assert.match(h.sections[0].text, /never a placeholder/)
+  assert.ok(
+    h.sections[0].text.indexOf('`create_goal`') < h.sections[0].text.indexOf('Decompose the work'),
+    'the goal step comes before decomposition, so it lands before any modification',
+  )
   assert.match(h.sections[0].text, /team-dispatch`/)
   assert.match(h.sections[0].text, /team-board`/)
   assert.match(h.sections[0].text, /team-verify`/)
-  assert.ok(h.sections[0].text.length < 1900, 'Lead role section stays short; the playbook lives in the skill')
+  assert.ok(h.sections[0].text.length < 2600, 'Lead role section stays short; the playbook lives in the skill')
   assert.deepEqual(h.calls.setEnabled, [[agent, true]])
   assert.equal(h.isEnabled(), true)
   assert.equal((h.agentListeners.get(agent).get('session/event') ?? []).length, 1)
